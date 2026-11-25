@@ -19,3 +19,11 @@ Dagmas, the persona and Discord bot, and the Song Selector app and its song cata
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+## The séance app
+
+The working séance lives in [`app/`](app/): a stdlib-only Python server that loads the
+persona spec in [`.kiro/specs/dagmas-persona/spec.md`](.kiro/specs/dagmas-persona/spec.md)
+verbatim as the system prompt for two different models, summons both ghosts over songs from
+the author's Song Selector catalog, and runs the argument, the votes, and the blind-vote
+scoreboard. See [`app/README.md`](app/README.md) to run it.

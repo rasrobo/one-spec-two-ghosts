@@ -1,0 +1,128 @@
+[
+ {
+  "id": "8e0b3be2-998a-4cb9-bf3b-62a009b14fa6",
+  "title": "Good Morning \u2014 track 01",
+  "audio": "8e0b3be2-998a-4cb9-bf3b-62a009b14fa6.m4a",
+  "tags": "Soulful yoga-jazz and spiritual neo-soul, high light female upper-register vocals with clipped rhythmic staccato phrasin",
+  "analysis": {
+   "score": 0.71,
+   "fit": 0.71,
+   "movement": 0.69,
+   "richness": 0.57,
+   "dynamics": 0.79,
+   "key": "D",
+   "bpm": 46,
+   "chords": [
+    "D",
+    "G",
+    "Bm",
+    "Dm"
+   ]
+  }
+ },
+ {
+  "id": "cc4264a2-10b6-404c-83b0-b8d0e6f99102",
+  "title": "Inner Light \u2014 track 02 short edit",
+  "audio": "cc4264a2-10b6-404c-83b0-b8d0e6f99102.m4a",
+  "tags": "Soulful yoga-jazz fusion, 66 BPM, unhurried 16-beat sway in D major; low, dark female lead in half-spoken talk-sing, ope",
+  "analysis": {
+   "score": 0.7,
+   "fit": 0.74,
+   "movement": 0.59,
+   "richness": 0.35,
+   "dynamics": 0.89,
+   "key": "D",
+   "bpm": 45,
+   "chords": [
+    "D",
+    "Dm",
+    "Bm",
+    "F#m"
+   ]
+  }
+ },
+ {
+  "id": "a8063795-69b4-4a05-9394-ed59b9d0c2c3",
+  "title": "Open Sky \u2014 track 03",
+  "audio": "a8063795-69b4-4a05-9394-ed59b9d0c2c3.m4a",
+  "tags": "Soulful yoga-jazz and spiritual neo-soul, 76 BPM in A Mixolydian. Hushed, warm female lead, close-mic and dry, opening i",
+  "analysis": {
+   "score": 0.7,
+   "fit": 0.72,
+   "movement": 0.62,
+   "richness": 0.47,
+   "dynamics": 0.77,
+   "key": "C",
+   "bpm": 99,
+   "chords": [
+    "F",
+    "C",
+    "Dm",
+    "G"
+   ]
+  }
+ },
+ {
+  "id": "5046a3ee-fa96-49cd-a131-7ec3ed1ab33c",
+  "title": "Hold the Fire \u2014 track 04, tapas \u2014",
+  "audio": "5046a3ee-fa96-49cd-a131-7ec3ed1ab33c.m4a",
+  "tags": "Yoga-jazz, spiritual neo-soul; dry forward vocal over a tight controlled low end, wide stereo sitar and bansuri; 88 BPM,",
+  "analysis": {
+   "score": 0.72,
+   "fit": 0.65,
+   "movement": 0.71,
+   "richness": 0.69,
+   "dynamics": 0.79,
+   "key": "Bm",
+   "bpm": 43,
+   "chords": [
+    "Bm",
+    "F#",
+    "D",
+    "C#"
+   ]
+  }
+ },
+ {
+  "id": "d01dc1ef-23de-4c1c-b8a7-77624e24a558",
+  "title": "Long Breath \u2014 track 05, pranayama",
+  "audio": "d01dc1ef-23de-4c1c-b8a7-77624e24a558.m4a",
+  "tags": "Soulful yoga-jazz and spiritual neo-soul; dry, forward vocal against generously reverberant sitar, with singing-bowl res",
+  "analysis": {
+   "score": 0.65,
+   "fit": 0.71,
+   "movement": 0.71,
+   "richness": 0.53,
+   "dynamics": 0.66,
+   "key": "G",
+   "bpm": 59,
+   "chords": [
+    "G",
+    "D",
+    "Dm",
+    "Bm"
+   ]
+  }
+ },
+ {
+  "id": "45958135-e399-4b3b-b638-7fbb62067a45",
+  "title": "Evening Prayer \u2014 track 09",
+  "audio": "45958135-e399-4b3b-b638-7fbb62067a45.m4a",
+  "tags": "Soulful yoga-jazz, 60 BPM unhurried spacious sway; D Dorian with Dm9, G13, and Am7, dry forward vocal and wide bowl tail",
+  "analysis": {
+   "score": 0.72,
+   "fit": 0.72,
+   "movement": 0.5,
+   "richness": 0.56,
+   "dynamics": 0.65,
+   "key": "D",
+   "bpm": 215,
+   "chords": [
+    "Dm",
+    "G",
+    "C",
+    "D"
+   ]
+  }
+ }
+]

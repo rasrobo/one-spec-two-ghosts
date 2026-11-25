@@ -6,3 +6,6 @@ dist/
 .DS_Store
 *.log
 # .kiro is intentionally tracked (Kiroween requirement)
+app/songs/*.m4a
+app/data/
+__pycache__/

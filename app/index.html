@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Spec, Two Ghosts — a séance</title>
+<style>
+  :root { --gold:#d8b36a; --bone:#e8e0cd; --dim:#9a8f78; --bg:#0b0906; --panel:#171208; --keep:#7fb069; --cut:#c1554e; --unsure:#d8a03c; }
+  * { box-sizing: border-box; }
+  body { margin:0; background: radial-gradient(ellipse at 50% -10%, #2a1f0d 0%, var(--bg) 55%); color:var(--bone);
+         font-family: Georgia, 'Times New Roman', serif; min-height:100vh; }
+  .wrap { max-width: 1020px; margin: 0 auto; padding: 28px 18px 60px; }
+  h1 { text-align:center; font-weight:normal; letter-spacing:.35em; font-size: clamp(20px, 4vw, 34px); color:var(--gold); margin: 8px 0 2px; }
+  .sub { text-align:center; color:var(--dim); font-style:italic; margin-bottom: 6px; }
+  .candle { text-align:center; font-size:22px; animation: flick 2.6s infinite; }
+  @keyframes flick { 0%,100%{opacity:.85} 42%{opacity:1} 58%{opacity:.6} 74%{opacity:.95} }
+  .card { background: linear-gradient(180deg, #1b1409, var(--panel)); border:1px solid #3a2c14; border-radius:10px;
+          padding:18px 20px; margin:18px 0; box-shadow: 0 0 34px rgba(216,179,106,.07) inset, 0 8px 30px rgba(0,0,0,.5); }
+  .hidden { display:none !important; }
+  button { font-family: inherit; cursor:pointer; background:#241a0c; color:var(--gold); border:1px solid var(--gold);
+           border-radius:6px; padding:10px 22px; font-size:16px; letter-spacing:.08em; }
+  button:hover { background:#33250f; }
+  button:disabled { opacity:.45; cursor:default; }
+  .center { text-align:center; }
+  .songtitle { font-size:21px; color:var(--bone); }
+  .stats { color:var(--dim); font-size:14px; line-height:1.5; }
+  audio { width:100%; margin-top:10px; }
+  .ghosts { display:flex; gap:16px; flex-wrap:wrap; }
+  .ghost { flex:1 1 300px; opacity:0; transform: translateY(14px); transition: all .9s ease; }
+  .ghost.materialized { opacity:1; transform:none; }
+  .ghost h2 { font-weight:normal; letter-spacing:.25em; color:var(--gold); font-size:17px; margin:0 0 4px; }
+  .ghost .who { color:var(--dim); font-style:italic; font-size:13px; min-height:16px; }
+  .badge { display:inline-block; padding:2px 12px; border-radius:20px; font-size:13px; letter-spacing:.15em; margin:8px 0; border:1px solid; }
+  .badge.KEEP { color:var(--keep); border-color:var(--keep); }
+  .badge.CUT { color:var(--cut); border-color:var(--cut); }
+  .badge.UNSURE { color:var(--unsure); border-color:var(--unsure); }
+  .reason, .rebuttal { line-height:1.55; font-size:16px; }
+  .rebuttal { border-top:1px dashed #3a2c14; margin-top:10px; padding-top:10px; color:#d9cdb2; }
+  .rebuttal .tag { color:var(--dim); font-style:italic; font-size:13px; display:block; margin-bottom:4px; }
+  .dials { display:flex; gap:22px; flex-wrap:wrap; justify-content:center; }
+  .dial { flex:1 1 200px; text-align:center; }
+  .dial label { display:block; letter-spacing:.2em; font-size:13px; color:var(--gold); margin-bottom:6px; }
+  .dial input[type=range] { width:100%; accent-color: var(--gold); }
+  .dial .val { color:var(--dim); font-size:13px; }
+  .votes { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:8px; }
+  .votebtn.sel { background:var(--gold); color:#171208; }
+  .scorebar { margin:8px 0; }
+  .scorebar .lbl { font-size:14px; color:var(--bone); }
+  .scorebar .bar { height:12px; background:#241a0c; border:1px solid #3a2c14; border-radius:6px; overflow:hidden; }
+  .scorebar .fill { height:100%; background: linear-gradient(90deg,#8a6a2f,var(--gold)); width:0%; transition: width 1s ease; }
+  .note { color:var(--dim); font-size:13px; text-align:center; line-height:1.6; }
+  .knocks { font-size:26px; letter-spacing:.6em; text-align:center; color:var(--gold); min-height:34px; }
+  #status { text-align:center; color:var(--dim); font-style:italic; min-height:20px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="candle">🕯️</div>
+  <h1>ONE SPEC, TWO GHOSTS</h1>
+  <div class="sub">One persona spec. Two AI models. The same ghost — stitched into two bodies.</div>
+  <div class="note">Dagmas, the smug French-Canadian ghost of SQRL Headquarters, is summoned twice — through two
+  different models, from the exact same spec file (<i>.kiro/specs/dagmas-persona/spec.md</i>). Play them a song from the
+  author's real Song Selector catalog. They judge it independently. When they split, they argue — and you decide.</div>
+
+  <div class="card">
+    <div class="dials">
+      <div class="dial"><label>SMUGNESS</label><input type="range" id="d-smug" min="1" max="10" value="7"><div class="val" id="v-smug">7</div></div>
+      <div class="dial"><label>MERCY</label><input type="range" id="d-mercy" min="1" max="10" value="5"><div class="val" id="v-mercy">5</div></div>
+      <div class="dial"><label>ROAST CRUELTY</label><input type="range" id="d-cruel" min="1" max="10" value="5"><div class="val" id="v-cruel">5</div></div>
+    </div>
+    <div class="note">Three lines of the spec, exposed as dials. Change the soul, then summon.</div>
+    <div class="knocks" id="knocks"></div>
+    <div class="center"><button id="knock">KNOCK THREE TIMES</button></div>
+    <div id="status"></div>
+  </div>
+
+  <div class="card hidden" id="songcard">
+    <div class="songtitle" id="songtitle"></div>
+    <div class="stats" id="songstats"></div>
+    <audio id="player" controls preload="auto"></audio>
+    <div class="note">The ghosts judge from the song's sheet — title, style, and the Song Selector's own measurements — shown above. That is the honest mechanism of the séance.</div>
+  </div>
+
+  <div class="ghosts">
+    <div class="card ghost" id="ghostA">
+      <h2>GHOST A</h2><div class="who" id="whoA">identity veiled</div>
+      <div id="verdictA"></div><div class="reason" id="reasonA"></div>
+      <div class="rebuttal hidden" id="rebutA"><span class="tag">the rebuttal</span><span id="rebutAtext"></span></div>
+    </div>
+    <div class="card ghost" id="ghostB">
+      <h2>GHOST B</h2><div class="who" id="whoB">identity veiled</div>
+      <div id="verdictB"></div><div class="reason" id="reasonB"></div>
+      <div class="rebuttal hidden" id="rebutB"><span class="tag">the rebuttal</span><span id="rebutBtext"></span></div>
+    </div>
+  </div>
+
+  <div class="card hidden" id="decidercard">
+    <div class="center">The ghosts are split. <b>Your vote decides the song's fate.</b></div>
+    <div class="votes">
+      <button class="votebtn" id="vote-keep">KEEP IT</button>
+      <button class="votebtn" id="vote-cut">CUT IT</button>
+    </div>
+    <div class="note" id="decidernote"></div>
+  </div>
+
+  <div class="card hidden" id="blindcard">
+    <div class="center">Before the reveal, one quieter question: <b>which ghost was more Dagmas?</b></div>
+    <div class="votes">
+      <button class="votebtn" id="blind-A">GHOST A</button>
+      <button class="votebtn" id="blind-B">GHOST B</button>
+    </div>
+  </div>
+
+  <div class="card hidden" id="revealcard">
+    <div class="center" style="letter-spacing:.25em; color:var(--gold)">THE REVEAL</div>
+    <div id="revealtext" style="line-height:1.6; margin-top:8px"></div>
+    <div style="margin-top:14px">
+      <div class="center" style="color:var(--dim); font-style:italic">“Most Dagmas” — the all-time blind-vote scoreboard</div>
+      <div id="scoreboard"></div>
+    </div>
+    <div class="center" style="margin-top:14px"><button id="again">SUMMON THEM AGAIN</button></div>
+  </div>
+
+  <div class="note" style="margin-top:26px">
+    Dagmas and the Song Selector are the author's pre-existing projects; the séance, the spec, the dual summoning and the
+    scoreboard were built for Kiroween. One spec does not produce one character — it produces a range, and each model finds a different point in it.
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const wait = ms => new Promise(r => setTimeout(r, ms));
+let session = null, decided = false, blinded = false;
+
+for (const [s, v] of [['d-smug','v-smug'],['d-mercy','v-mercy'],['d-cruel','v-cruel']])
+  $(s).addEventListener('input', () => $(v).textContent = $(s).value);
+
+function dials() { return { smugness: +$('d-smug').value, mercy: +$('d-mercy').value, cruelty: +$('d-cruel').value }; }
+async function post(path, body) {
+  const r = await fetch(path, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body||{}) });
+  return r.json();
+}
+function reset() {
+  session = null; decided = false; blinded = false;
+  for (const id of ['songcard','decidercard','blindcard','revealcard']) $(id).classList.add('hidden');
+  for (const g of ['ghostA','ghostB']) { $(g).classList.remove('materialized'); }
+  for (const id of ['verdictA','verdictB','reasonA','reasonB','rebutAtext','rebutBtext']) $(id).textContent = '';
+  for (const id of ['rebutA','rebutB']) $(id).classList.add('hidden');
+  $('whoA').textContent = $('whoB').textContent = 'identity veiled';
+  $('decidernote').textContent = '';
+  document.querySelectorAll('.votebtn').forEach(b => b.classList.remove('sel'));
+  const p = $('player'); p.pause(); p.removeAttribute('src');
+}
+
+$('knock').addEventListener('click', async () => {
+  reset();
+  $('knock').disabled = true;
+  $('knocks').textContent = '';
+  for (let i = 0; i < 3; i++) { $('knocks').textContent += ' ✦ '; await wait(650); }
+  $('status').textContent = 'The candles lean in. The ghosts are being summoned…';
+  try { session = await post('/api/summon', { dials: dials() }); }
+  catch (e) { $('status').textContent = 'The veil would not part. Try again.'; $('knock').disabled = false; return; }
+  $('status').textContent = '';
+  const s = session.song, a = session.analysis;
+  $('songtitle').textContent = '♪ ' + s.title;
+  $('songstats').innerHTML =
+    'Style: ' + s.tags + '<br>' +
+    'Song Selector measurements — musicality ' + a.score + '/1.00 · key ' + a.key +
+    ' · ~' + a.bpm + ' BPM · chords ' + (a.chords||[]).join(', ');
+  $('songcard').classList.remove('hidden');
+  const p = $('player'); p.src = '/songs/' + s.audio; p.play().catch(()=>{});
+  await wait(1200);
+  $('ghostA').classList.add('materialized');
+  showVerdict('A', session.ghosts[0]);
+  await wait(2600);
+  $('ghostB').classList.add('materialized');
+  showVerdict('B', session.ghosts[1]);
+  await wait(1800);
+  if (session.split) {
+    $('status').textContent = 'They disagree. Of course they disagree. Let them argue…';
+    const arg = await post('/api/argue', { sessionId: session.session });
+    if (arg.rebuttals) {
+      $('rebutAtext').textContent = arg.rebuttals[0]; $('rebutA').classList.remove('hidden');
+      await wait(2400);
+      $('rebutBtext').textContent = arg.rebuttals[1]; $('rebutB').classList.remove('hidden');
+      await wait(1600);
+    }
+    $('status').textContent = '';
+    $('decidercard').classList.remove('hidden');
+    await waitFor(() => decided, 9000);
+    if (!decided) $('decidernote').textContent = 'No deciding vote — the song waits in human review, which is where unsure things belong.';
+  } else {
+    $('status').textContent = 'They agree. It is settled — no argument, no appeal.';
+    await wait(1500); $('status').textContent = '';
+  }
+  $('blindcard').classList.remove('hidden');
+  await waitFor(() => blinded, 9000);
+  await reveal();
+  $('knock').disabled = false;
+});
+
+function showVerdict(slot, g) {
+  $('verdict'+slot).innerHTML = '<span class="badge ' + g.verdict + '">' + g.verdict + '</span>';
+  $('reason'+slot).textContent = g.reason;
+}
+async function waitFor(fn, ms) { const t0 = Date.now(); while (!fn() && Date.now() - t0 < ms) await wait(250); }
+
+$('vote-keep').addEventListener('click', async e => { decided = true; e.target.classList.add('sel');
+  $('decidernote').textContent = 'You kept it. The ghost who said CUT is pretending not to care.';
+  await post('/api/vote', { sessionId: session.session, kind:'decider', choice:'keep' }); });
+$('vote-cut').addEventListener('click', async e => { decided = true; e.target.classList.add('sel');
+  $('decidernote').textContent = 'Cut. Somewhere, a ghost is nodding with enormous satisfaction.';
+  await post('/api/vote', { sessionId: session.session, kind:'decider', choice:'cut' }); });
+for (const slot of ['A','B']) $('blind-'+slot).addEventListener('click', async e => {
+  if (blinded) return; blinded = true; e.target.classList.add('sel');
+  await post('/api/vote', { sessionId: session.session, kind:'blind', choice: slot });
+});
+
+async function reveal() {
+  const r = await post('/api/reveal', { sessionId: session.session });
+  $('whoA').textContent = 'was ' + r.models[0];
+  $('whoB').textContent = 'was ' + r.models[1];
+  $('revealtext').innerHTML =
+    'Ghost A was <b>' + r.models[0] + '</b>. Ghost B was <b>' + r.models[1] + '</b>. ' +
+    'Same spec, same song, same sheet. Not the same ghost.';
+  const sb = r.scoreboard.blind_votes || {};
+  const max = Math.max(1, ...Object.values(sb));
+  $('scoreboard').innerHTML = Object.keys(sb).length
+    ? Object.entries(sb).sort((x,y)=>y[1]-x[1]).map(([m,c]) =>
+        '<div class="scorebar"><div class="lbl">' + m + ' — ' + c + ' vote' + (c===1?'':'s') + '</div>' +
+        '<div class="bar"><div class="fill" style="width:' + Math.round(100*c/max) + '%"></div></div></div>').join('')
+    : '<div class="note">No blind votes yet. Yours could have been the first.</div>';
+  $('revealcard').classList.remove('hidden');
+  $('revealcard').scrollIntoView({ behavior:'smooth', block:'center' });
+}
+$('again').addEventListener('click', () => { window.scrollTo({top:0, behavior:'smooth'}); });
+</script>
+</body>
+</html>
