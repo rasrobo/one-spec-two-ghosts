@@ -1,8 +1,5 @@
 # Public Deployment — Tasks
 
-<!-- DRAFT — prepared 2026-11-28 while the first Kiro CLI session awaits
-     sign-in approval. To be finalized in-session with Kiro and then moved
-     into the repo at .kiro/specs/public-deployment/tasks.md. -->
 
 - [ ] 1. Add `OSTG_HOST` bind-address configuration (default `127.0.0.1`)
   to `app/server.py`, alongside the existing `OSTG_PORT`.

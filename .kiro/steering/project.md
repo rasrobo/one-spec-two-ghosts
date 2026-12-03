@@ -1,8 +1,5 @@
 # Project Steering — One Spec, Two Ghosts
 
-<!-- DRAFT — prepared 2026-11-28 while the first Kiro CLI session awaits
-     sign-in approval. To be finalized in-session with Kiro and then moved
-     into the repo at .kiro/steering/project.md. -->
 
 ## What this project is
 
